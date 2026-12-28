@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://seamonkeysimulator.com/sitemap.xml
