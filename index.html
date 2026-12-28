@@ -8221,7 +8221,7 @@ const PLANT_ART = {
 };
 // full height, how far sideways it reaches (share of height), how much it bends, name for messages
 const plantKind = (name, a, b, wide, soft, label) => ({ name, maxHeight: () => a + Math.random() * (b - a), cap: b, wide, soft, label });
-const PLANT_TYPES = [plantKind('kelp', 280, 480, 0.3, 0.075, 'kelp'), plantKind('coral-tree', 170, 290, 0.95, 0.012, 'coral'), plantKind('fern', 150, 290, 0.62, 0.075, 'sea grass'), plantKind('anemone', 105, 170, 0.95, 0.06, 'anemone'), plantKind('lily', 170, 280, 0.62, 0.06, 'reef lily'), plantKind('sponge', 110, 200, 0.62, 0.01, 'tube sponge'), plantKind('rose', 75, 130, 1.15, 0.007, 'rose coral'), plantKind('lantern', 160, 270, 0.62, 0.055, 'lantern weed')];
+const PLANT_TYPES = [plantKind('kelp', 280, 480, 0.3, 0.075, 'kelp'), plantKind('coral-tree', 170, 290, 1.25, 0.012, 'coral'), plantKind('fern', 150, 290, 0.62, 0.075, 'sea grass'), plantKind('anemone', 105, 170, 1.4, 0.06, 'anemone'), plantKind('lily', 170, 280, 0.62, 0.06, 'reef lily'), plantKind('sponge', 110, 200, 0.62, 0.01, 'tube sponge'), plantKind('rose', 75, 130, 1.15, 0.007, 'rose coral'), plantKind('lantern', 160, 270, 0.62, 0.055, 'lantern weed')];
 
 const PLV = { cv: null, c: null, gone: [], last: 0, W: 0, H: 0, still: window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches };
 const plantSeedNum = p => { let h = 2166136261; for (const ch of String(p.id)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
