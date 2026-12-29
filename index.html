@@ -1102,6 +1102,36 @@ body.menu-hidden #menu-show-btn { display:grid; }
 .keeps small { display:block; color:#0a6a99; margin-top:2px; } .keeps button:hover { background:#d3ecf6; } .looks small { display:block; color:#4a6b88; font-size:.76rem; font-weight:400; margin-top:2px; } .looks .miss { color:#5c7b92; background:#eef6fa; }
 .dlg .close.main { position:static; width:100%; height:48px; border-radius:24px; background:#0d5a80; color:#fff; font:500 1.05rem/1 'Fredoka',sans-serif; margin-top:8px; }
 @media (max-width:560px) { .looks { gap:5px; } .looks figure { padding:6px 2px 8px; font-size:.78rem; border-radius:14px; } .looks small { font-size:.7rem; } .keeps { grid-template-columns:repeat(3,1fr); } #top-btns button { width:40px; height:40px; } #top-btns, body.menu-hidden #top-btns { gap:4px; } #goal-line { max-width:200px; font-size:.82rem; } #toasts { top:calc(env(safe-area-inset-top,0px) + 172px); } #hud { top:calc(env(safe-area-inset-top,0px) + 58px); } #hud h1 { display:none; } .hud-row { margin-top:0; } }
+
+/* Families */
+body.dragging, body.dragging .mk { cursor:grabbing !important; }
+#pair-hint { position:fixed; z-index:18; width:0; height:0; pointer-events:none; } #pair-hint[hidden] { display:none; }
+#pair-hint i { position:absolute; left:-52px; top:-52px; width:104px; height:104px; border-radius:50%; border:4px solid #ff8fb3; background:rgba(255,143,179,.16); animation:pairPulse 1s ease-in-out infinite; }
+#pair-hint span { position:absolute; left:0; bottom:80px; transform:translateX(-50%); width:max-content; max-width:250px; padding:9px 15px; border-radius:18px; background:#fff; color:var(--ink); font:500 1rem/1.25 'Fredoka',sans-serif; text-align:center; } #pair-hint.low span { bottom:auto; top:64px; }
+#pair-hint.no i { border-color:#d5e4ee; background:rgba(213,228,238,.14); animation:none; }
+@keyframes pairPulse { 50% { transform:scale(1.08); } }
+#ic-acts { display:none; gap:7px; margin-top:10px; } #info-card.mine:not(.hydra-minimal) #ic-acts { display:flex; } #info-card.mine.visible #ic-acts { pointer-events:auto; }
+#ic-acts button, .dlg .soft, .dlg .go button, .namef button { border:0; border-radius:20px; min-height:40px; padding:0 16px; background:#d5f1fa; color:#0b4a6c; font:500 .96rem/1 'Fredoka',sans-serif; cursor:pointer; } #ic-acts button:hover, .dlg .soft:hover { background:#bfe7f4; }
+.duo { display:flex; align-items:center; justify-content:center; gap:6px; } .duo figure { text-align:center; font:600 1.1rem/1.2 'Fredoka',sans-serif; } .duo canvas { width:128px; height:128px; display:block; } .duo .hrt svg { width:38px; height:38px; display:block; }
+.maybe { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; background:#dff3fa; border-radius:20px; padding:8px; margin-bottom:9px; } .maybe canvas { width:100%; height:auto; display:block; }
+.dlg .note { background:#fff0b8; border-radius:14px; padding:10px 14px; margin-top:11px; }
+.go { display:flex; gap:8px; margin-top:14px; } .dlg .go button { min-height:50px; border-radius:25px; font-size:1.06rem; flex:1; } .dlg .go button:first-child { flex:2; background:#0d5a80; color:#fff; } .dlg .go button:disabled { background:#b9ccd6; color:#3d5a6c; }
+.odds { display:flex; gap:10px; align-items:center; padding:7px 0; border-top:1px solid #d6e9f1; } .odds > b { width:82px; flex:none; font-family:'Fredoka',sans-serif; font-weight:500; } .odds > div { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; flex:1; }
+.odds figure { position:relative; text-align:center; font:500 .86rem/1.2 'Fredoka',sans-serif; } .odds canvas { width:64px; max-width:100%; height:auto; display:block; margin:0 auto 2px; } .odds small { display:block; font-weight:400; color:#4a6b88; font-size:.8rem; } .odds i { position:absolute; right:0; top:0; background:#ffe27a; border-radius:9px; padding:3px 6px; font:600 .72rem/1 'Fredoka',sans-serif; }
+#family h2 { margin:0 48px 2px 0; } .who { color:#4a6b88; } #family .acts { display:flex; gap:7px; margin:10px 0 14px; }
+.namef { display:flex; gap:8px; margin:0 52px 6px 0; } .namef input { flex:1; min-width:0; height:46px; border:2px solid #7cc4de; border-radius:16px; padding:0 13px; background:#fff; color:var(--ink); font:600 1.25rem/1 'Fredoka',sans-serif; user-select:text; -webkit-user-select:text; } .namef button { background:#0d5a80; color:#fff; min-height:46px; }
+.tree { background:#e7f5fb; border-radius:22px; padding:14px 8px 10px; --ln:#9ccadd; }
+.gen { display:flex; justify-content:center; } .branch { position:relative; flex:1; max-width:240px; display:flex; flex-direction:column; align-items:center; } .branch > div { display:flex; justify-content:center; align-items:flex-end; min-height:52px; }
+.branch em { font-size:.84rem; color:#4a6b88; padding:0 4px 8px; text-align:center; }
+.kin { position:relative; border:0; background:none; padding:2px; font:500 .96rem/1.15 'Fredoka',sans-serif; color:var(--ink); text-align:center; cursor:pointer; } .kin canvas, .kin i { width:92px; height:92px; display:block; margin:0 auto; } .kin.sm canvas, .kin.sm i { width:62px; height:62px; } .kin.big canvas { width:124px; height:124px; } .kin.big b { font-size:1.12rem; } .kin b { font-weight:500; display:block; max-width:104px; margin:0 auto; overflow-wrap:anywhere; }
+.kin.sm { font-size:.84rem; } .kin.sm b { max-width:76px; } .kin.none { cursor:default; color:#4a6b88; } .kin.none i { font:500 2rem/62px 'Fredoka',sans-serif; } .kin.past canvas { opacity:.5; } button.kin:hover canvas { transform:scale(1.06); }
+.branch > .kin { margin-top:15px; } .branch > .kin::before { content:''; position:absolute; left:50%; top:-13px; height:13px; border-left:3px solid var(--ln); }
+.branch:not(:only-child)::after { content:''; position:absolute; bottom:-14px; height:12px; width:50%; border-bottom:3px solid var(--ln); } .branch:first-child:not(:only-child)::after { left:50%; border-left:3px solid var(--ln); border-bottom-left-radius:14px; } .branch:last-child:not(:only-child)::after { right:50%; border-right:3px solid var(--ln); border-bottom-right-radius:14px; }
+.me.child { margin-top:30px; } .me.child .kin::before { content:''; position:absolute; left:50%; top:-18px; height:18px; border-left:3px solid var(--ln); }
+.mid { text-align:center; color:#4a6b88; margin-top:10px; } .kids { display:flex; flex-wrap:wrap; gap:4px; }
+.dlg .got { display:grid; grid-template-columns:1fr 1fr; gap:6px; } .dlg .got li { display:block; margin:0; background:#e7f5fb; border-radius:14px; padding:8px 12px; line-height:1.25; } .got span { color:#4a6b88; font-size:.86rem; margin-right:6px; } .got small { display:block; font-size:.84rem; color:#0a6a99; }
+@media (max-width:560px) { .odds { display:block; } .odds > b { display:block; margin-bottom:4px; } #ic-acts button { min-height:44px; } #info-card.mine { padding:12px 14px; gap:10px; } #info-card.mine .family, #info-card.mine .stage-badge { display:none; } #info-card.mine .bars { flex-basis:104px; width:104px; min-width:104px; align-self:flex-start; margin-top:6px; } .duo canvas { width:112px; height:112px; } }
+@media (max-height:480px) { #info-card.mine .family, #info-card.mine .stage-badge { display:none; } #info-card.mine { padding:10px 14px; } #info-card.mine #ic-acts { margin-top:7px; } }
 </style>
 </head>
 <body>
@@ -1132,6 +1162,7 @@ body.menu-hidden #menu-show-btn { display:grid; }
     <div class="family" id="ic-family"></div>
     <div class="thought" id="ic-thought"></div>
     <div class="stage-badge" id="ic-stage">Young</div>
+    <div id="ic-acts"><button data-act="tree">Family tree</button><button data-act="name">Rename</button></div>
   </div>
   <div class="bars">
     <div class="mini-bar-row"><span class="lab">Fed</span><div class="mini-bar"><div class="mini-fill" id="ic-hunger"></div></div></div>
@@ -1139,6 +1170,7 @@ body.menu-hidden #menu-show-btn { display:grid; }
     <div class="mini-bar-row"><span class="lab">Age</span><div class="mini-bar"><div class="mini-fill" id="ic-age"></div></div></div>
   </div>
 </div>
+<div id="pair-hint" hidden><i></i><span></span></div>
 <div id="toasts" role="status" aria-live="polite"></div>
 <div id="eraser-indicator"></div><div id="rock-indicator"></div>
 
@@ -1193,13 +1225,20 @@ body.menu-hidden #menu-show-btn { display:grid; }
 <section id="away" class="dlg" role="dialog" aria-modal="true" aria-label="While you were away">
   <div class="card"><h2>While you were away</h2><ul id="away-list"></ul><button class="close main">See the reef</button></div>
 </section>
+<section id="pair" class="dlg" role="dialog" aria-modal="true" aria-label="Pair two sea monkeys">
+  <div class="card"><button class="close" aria-label="Close">×</button><h2>A new family?</h2><div id="pair-body"></div></div>
+</section>
+<section id="family" class="dlg" role="dialog" aria-modal="true" aria-label="Family tree">
+  <div class="card"><button class="close" aria-label="Close">×</button><div id="family-body"></div></div>
+</section>
 <section id="help" class="dlg" role="dialog" aria-modal="true" aria-label="How to play">
   <div class="card"><button class="close" aria-label="Close">×</button>
     <h2>How to play</h2>
     <ul>
       <li><span data-icon="food"></span><p><b>Feed</b> your sea monkeys and the colony grows. Leave them alone and they get by on what the reef grows.</p></li>
       <li><span data-icon="seed"></span><p><b>Plant seeds.</b> Grown plants drop food by themselves.</p></li>
-      <li><span data-icon="select"></span><p><b>Tap</b> a sea monkey to meet it. Drag it to move it.</p></li>
+      <li><span data-icon="select"></span><p><b>Tap</b> a sea monkey to meet it, name it and see its family tree. Drag it to move it.</p></li>
+      <li><span data-icon="heart"></span><p><b>Drag one grown-up onto another</b> to pair them. You’ll see what their baby could look like before the egg is laid.</p></li>
       <li><span data-icon="crownI"></span><p><b>Watch.</b> They pair up, crown a ruler and build a coral castle. Babies inherit ears, antennae, tails, eyes, size and markings, and some looks skip a generation. Golden, pearl and midnight coats are rare.</p></li>
       <li><span data-icon="journal"></span><p><b>Open your journal</b> for goals. Each one brings a gift: a mystery egg, or a keepsake for your reef.</p></li>
       <li><span data-icon="meteor"></span><p><b>Look out:</b> lots of uneaten food can turn into a hydra. Chase it off with Erase or a meteor.</p></li>
@@ -1745,6 +1784,7 @@ let namePool = [...NAMES];
 const CLICK_THOUGHT_BURST_REQ = 5;
 const CLICK_THOUGHT_BURST_MS = 900;
 function getName() {
+  namePool = namePool.filter(n => !monkeys.some(m => m.alive && m.name === n));
   if (!namePool.length) namePool = [...NAMES];
   return namePool.splice(Math.floor(Math.random()*namePool.length),1)[0];
 }
@@ -1834,6 +1874,7 @@ let bondPairs = []; // [{a, b, heartElA, heartElB}]
 function tryBond(m1, m2) {
   // Check not already bonded
   if (m1.mate || m2.mate) return;
+  [m1, m2].forEach(q => q.el.querySelectorAll('.bond-heart').forEach(h => h.remove()));
   m1.mate = m2;
   m2.mate = m1;
   const pair = { a: m1, b: m2 };
@@ -1843,7 +1884,7 @@ function tryBond(m1, m2) {
   spawnSpeechBubble(m1, '💕');
   spawnSpeechBubble(m2, '🥰');
   setEmote(m1, 'bond'); setEmote(m2, 'bond');
-  toast(`💖 ${m1.name} & ${m2.name} bonded for life!`);
+  toast(`${m1.name} and ${m2.name} are a pair now!`);
   // Give each a persistent heart indicator
   const h1 = document.createElement('div');
   h1.className = 'bond-heart'; h1.innerHTML = ICONS.heart;
@@ -1864,7 +1905,7 @@ function tickBonding() {
     if (m.mate) return; // already bonded
     // Find a nearby unbonded adult of sufficient age
     const candidate = adults.find(o =>
-      o !== m && !o.mate &&
+      o !== m && !o.mate && !tooClose(m, o) &&
       Math.hypot(o.x - m.x, o.y - m.y) < 100 &&
       Math.random() < 0.012  // faster bonding rate
     );
@@ -3775,7 +3816,7 @@ function showInfo(entity) {
   document.getElementById('ic-name').textContent = m.name;
   // Monarch badge
   if (m.isMonarch && m.royalTitle) {
-    document.getElementById('ic-name').textContent = `👑 ${m.royalTitle} ${m.name}`;
+    document.getElementById('ic-name').textContent = `${m.royalTitle} ${m.name}`;
   }
   // Color swatch next to name
   let swatch = document.getElementById('ic-swatch');
@@ -3787,7 +3828,7 @@ function showInfo(entity) {
   }
   swatch.style.background = `hsl(${Math.round(m.color.hue)}, ${Math.round(m.color.sat*60)}%, ${Math.round(m.color.lit*50)}%)`;
   const traitEl = document.getElementById('ic-trait');
-  traitEl.textContent = m.mate ? `💕 bonded with ${m.mate.name} · ${m.trait.desc}` : m.trait.desc;
+  traitEl.textContent = m.mate ? `Paired with ${m.mate.name} · ${m.trait.desc}` : m.trait.desc;
   traitEl.className = 'trait trait-'+m.trait.name;
   document.getElementById('ic-family').textContent = (m.color.rare ? `Rare ${RARE_COATS[m.color.rare]} coat. ` : '') + (m.family || 'One of the first in the reef');
   document.getElementById('ic-stage').textContent = si.label;
@@ -5501,7 +5542,7 @@ function tick() {
 
     // death
     let dc = 0;
-    if (!m.blessed) {
+    if (!m.blessed && !m.due && !(m.mate && m.mate.due)) { // nobody slips away while their egg is on the way
       if (m.age > 280) dc += 0.002 + (m.age - 280) * 0.00012;  // only elders pass away
     }
     // Hunger alone never takes the last few.
@@ -5572,20 +5613,14 @@ function tick() {
       if (m.mate && m.mate.alive && m.mate.breedCD===0 && m.mate.age >= 70) {
         if (Math.random() < 0.045 + m.trait.breedBonus * 0.5) partner = m.mate;
       } else if (!m.mate) {
-        partner = alive.find(o => o!==m && getStageInfo(o.age).key==='adult' && o.breedCD===0 && Math.random()<0.015+m.trait.breedBonus*0.3);
+        partner = alive.find(o => o!==m && !o.mate && !tooClose(m, o) && getStageInfo(o.age).key==='adult' && o.breedCD===0 && Math.random()<0.015+m.trait.breedBonus*0.3);
       }
       // A lone sea monkey can lay an egg by itself, as real brine shrimp do.
       if (!partner && alive.length < 3 && Math.random() < 0.05) partner = m;
       if (partner) {
         const count = 1 + (m.blessed&&partner.blessed?1:0); // max 2, usually 1
         for(let i=0;i<count;i++) {
-          const babyColor = inheritColor(m.color, partner.color, alive.length < 8 ? 0.24 : 0.1);
-          const baby = spawnMonkey(0, m.x+(Math.random()-.5)*50, m.y+(Math.random()-.5)*50, babyColor);
-          baby.gen = Math.max(m.gen || 1, partner.gen || 1) + 1;
-          baby.family = familyLine(m.name, partner.name, babyColor, partner === m); delete babyColor.from; delete baby.color.from;
-          if (babyColor.rare) setTimeout(() => toast(`A rare ${RARE_COATS[babyColor.rare]} egg! Watch for ${baby.name}.`), 300);
-          if (Math.random()>0.5) baby.trait = m.trait;
-          else baby.trait = partner.trait;
+          makeBaby(m, partner, alive.length < 8 ? 0.24 : 0.1, m.x+(Math.random()-.5)*50, m.y+(Math.random()-.5)*50);
         }
         spawnPop(m.x, m.y, '💕');
         spawnSpeechBubble(m, '🥚');
@@ -5758,7 +5793,7 @@ function buildMobileToolsSheet() {
 // ═══════════════════════════════════════════
 //  WORLD CLICK
 // ═══════════════════════════════════════════
-const UI_SEL = '#side-panel, #mobile-dock, #mobile-tools-sheet, #menu-show-btn, #hud, #top-btns, .dlg';
+const UI_SEL = '#side-panel, #mobile-dock, #mobile-tools-sheet, #menu-show-btn, #hud, #top-btns, .dlg, #ic-acts';
 let isPouring = false;
 let isErasing = false;
 let isDrawingRock = false;
@@ -5813,6 +5848,7 @@ function runToolAt(x, y) {
       const hydraHit = findNearestHydraAt(x, y, 58);
       if (hydraHit && (!monkeyHit || hydraHit.d < monkeyHit.d)) selectHydra(hydraHit.h);
       else if (monkeyHit) handleMonkeyClick(monkeyHit.m);
+      else { clearMonkeySelection(); clearHydraSelection(); infoCard.classList.remove('visible'); }
       break;
     }
   }
@@ -5840,14 +5876,7 @@ document.addEventListener('mousedown', e=>{
     playSound('rock');
   } else if (currentTool === 'eraser') {
     isErasing = true;
-  } else if (currentTool === 'select' && selectedMonkey && selectedMonkey.alive) {
-    // Check if clicking near the selected monkey to start drag
-    const dist = Math.hypot(e.clientX - selectedMonkey.x, e.clientY - selectedMonkey.y);
-    if (dist < 50) {
-      isDraggingMonkey = true;
-      e.preventDefault();
-    }
-  }
+  } else if (currentTool === 'select') { beginDrag(e.clientX, e.clientY); if (dragSeed) e.preventDefault(); }
 });
 document.addEventListener('mousemove', e=>{
   if (Date.now() < ignoreMouseUntil) return;
@@ -5862,12 +5891,8 @@ document.addEventListener('mousemove', e=>{
   if (isErasing && currentTool === 'eraser') {
     eraseAt(e.clientX, e.clientY);
   }
-  if (isDraggingMonkey && selectedMonkey && selectedMonkey.alive) {
-    selectedMonkey.x = e.clientX;
-    selectedMonkey.y = e.clientY;
-    selectedMonkey.vx = 0;
-    selectedMonkey.vy = 0;
-  }
+  if (dragSeed && !e.buttons) endDrag(); // let go outside the window
+  moveDrag(e.clientX, e.clientY);
   // Tool radius indicators
   const eraserInd = document.getElementById('eraser-indicator');
   const rockInd = document.getElementById('rock-indicator');
@@ -5891,12 +5916,7 @@ document.addEventListener('mouseup', e=>{
   isPouring = false;
   isErasing = false;
   isDrawingRock = false;
-  if (isDraggingMonkey && selectedMonkey) {
-    // Toss with a small velocity based on movement
-    selectedMonkey.vx = (Math.random() - 0.5) * 1.5;
-    selectedMonkey.vy = (Math.random() - 0.5) * 1.5;
-    isDraggingMonkey = false;
-  }
+  endDrag();
 });
 document.addEventListener('click', e=>{
   if (Date.now() < ignoreMouseUntil) return;
@@ -5928,10 +5948,7 @@ document.addEventListener('touchstart', e => {
   } else if (currentTool === 'eraser') {
     isErasing = true;
     eraseAt(t.clientX, t.clientY);
-  } else if (currentTool === 'select' && selectedMonkey && selectedMonkey.alive) {
-    const dist = Math.hypot(t.clientX - selectedMonkey.x, t.clientY - selectedMonkey.y);
-    if (dist < 62) isDraggingMonkey = true;
-  }
+  } else if (currentTool === 'select') beginDrag(t.clientX, t.clientY);
   e.preventDefault();
 }, { passive: false });
 
@@ -5951,12 +5968,7 @@ document.addEventListener('touchmove', e => {
     if (Math.random() < 0.12) playSound('rock');
   }
   if (isErasing && currentTool === 'eraser') eraseAt(t.clientX, t.clientY);
-  if (isDraggingMonkey && selectedMonkey && selectedMonkey.alive) {
-    selectedMonkey.x = t.clientX;
-    selectedMonkey.y = t.clientY;
-    selectedMonkey.vx = 0;
-    selectedMonkey.vy = 0;
-  }
+  moveDrag(t.clientX, t.clientY);
 
   const eraserInd = document.getElementById('eraser-indicator');
   const rockInd = document.getElementById('rock-indicator');
@@ -5985,11 +5997,7 @@ document.addEventListener('touchend', e => {
   document.getElementById('eraser-indicator').classList.remove('visible');
   document.getElementById('rock-indicator').classList.remove('visible');
 
-  if (isDraggingMonkey && selectedMonkey) {
-    selectedMonkey.vx = (Math.random() - 0.5) * 1.5;
-    selectedMonkey.vy = (Math.random() - 0.5) * 1.5;
-    isDraggingMonkey = false;
-  }
+  endDrag();
 
   const tapTool = currentTool === 'place' || currentTool === 'food' || currentTool === 'seed' || currentTool === 'bless'
     || currentTool === 'swirl' || currentTool === 'meteor' || currentTool === 'egg'
@@ -7804,7 +7812,7 @@ function snapshot() {
   const W = window.innerWidth, H = window.innerHeight, live = monkeys.filter(m => m.alive && m.el);
   const site = b => b && b.el ? { x: r2(b.x / W * 100) / 100, p: r2(b.progress * 100) / 100, h: b.plantedTerrainH } : null;
   return { v: 1, j: J, at: Date.now(), W, H, day, food: r2(food), born: totalBorn, died: totalDied, sound: soundEnabled, last: lastColor,
-    m: live.map(m => ({ i: m.id, n: m.name, t: m.trait.name, c: m.color, a: r2(m.age), x: r2(m.x / W * 100), y: r2(m.y / H * 100), u: r2(m.hunger), o: r2(m.mood), b: m.breedCD, z: m.blessed ? 1 : 0, w: m.mate ? m.mate.id : 0, k: m.isMonarch ? m.royalTitle : 0, f: m.family, g: m.gen, q: m._noted ? 1 : 0 })),
+    m: live.map(m => ({ i: m.id, n: m.name, t: m.trait.name, c: m.color, a: r2(m.age), x: r2(m.x / W * 100), y: r2(m.y / H * 100), u: r2(m.hunger), o: r2(m.mood), b: m.breedCD, z: m.blessed ? 1 : 0, w: m.mate ? m.mate.id : 0, k: m.isMonarch ? m.royalTitle : 0, f: m.family, g: m.gen, r: m.par, e: m.from, q: m._noted ? 1 : 0 })),
     p: plants.filter(p => p.el).map(p => ({ t: p.type.name, x: r2(p.x / W * 100), h: r2(p.height), H: r2(p.maxHeight), g: p.plantedTerrainH, i: p.id, c: r2(p.hue) })),
     s: scenery.map(o => ({ k: o.kind, x: r2(o.x / W * 100), s: r2(o.s), h: o.hue, d: o.seed, g: r2(o.h) })),
     f: decorFlowers.slice(-900).map(f => [r2(f.x / W * 100), r2(f.stemH), f.petal, r2(f.tilt), r2(f.size), r2(f.plantedTerrainH), f.kind ?? 0, r2(f.surfaceDepth)]),
@@ -7839,10 +7847,10 @@ function restoreWorld(s) {
     if (s.S) { spawnShrine(s.S.x * W); put(shrine, s.S); buildShrineSVG(shrine, s.S.p); }
     const by = {};
     s.m.forEach(o => { const m = spawnMonkey(o.a, o.x / 100 * W, o.y / 100 * H, o.c);
-      Object.assign(m, { id: o.i, name: o.n, trait: TRAITS_POOL.find(t => t.name === o.t) || m.trait, hunger: o.u, mood: o.o, breedCD: o.b, blessed: !!o.z, family: o.f, gen: o.g, _noted: !!o.q }); by[o.i] = m; });
+      Object.assign(m, { id: o.i, name: o.n, trait: TRAITS_POOL.find(t => t.name === o.t) || m.trait, hunger: o.u, mood: o.o, breedCD: o.b, blessed: !!o.z, family: o.f, gen: o.g, par: o.r, from: o.e, _noted: !!o.q }); by[o.i] = m; });
     s.m.forEach(o => { if (o.w && by[o.w] && !by[o.i].mate) tryBond(by[o.i], by[o.w]); if (o.k) { crownMonarch(by[o.i]); by[o.i].royalTitle = o.k; } });
     monkeys.forEach(m => { m.emote = null; m.el.querySelectorAll('.speech-bubble').forEach(b => b.remove()); });
-    totalBorn = s.born; totalDied = s.died;
+    adoptOldFamilies(); totalBorn = s.born; totalDied = s.died;
   } finally { restoring = false; }
 }
 function newWorld() { saveOff = true; try { localStorage.removeItem(SAVE_KEY); } catch (e) {} location.reload(); }
@@ -7883,6 +7891,7 @@ const GOALS = [
   { id: 'feed', icon: 'food', text: 'Feed your sea monkeys', n: 5, at: () => J.fed, gift: 'egg' },
   { id: 'seeds', icon: 'seed', text: 'Plant seeds', n: 3, at: () => J.seeds, gift: 'chest' },
   { id: 'meet', icon: 'select', text: 'Tap sea monkeys to meet them', n: 4, at: () => Object.keys(J.met).length, gift: 'egg' },
+  { id: 'pair', icon: 'heart', text: 'Pair two sea monkeys. Drag one onto another', n: 1, at: () => J.paired, gift: 'egg' },
   { id: 'hatch', icon: 'egg', text: 'Hatch babies', n: 5, at: () => J.hatched, gift: 'amphora' },
   { id: 'castle', icon: 'crownI', text: 'See the castle finished', n: 1, pct: () => castleP(), at: () => castleP() >= 1 ? 1 : 0, gift: 'lantern' },
   { id: 'looks20', icon: 'star', text: 'Find different looks', n: 24, at: found, gift: 'egg' },
@@ -7973,17 +7982,17 @@ function paintJournal() {
       `<p class="gcount">${done.length} of ${GOALS.length} goals done</p>`;
     el.querySelectorAll('[data-keep]').forEach(cv => { cv.width = 190; cv.height = 170; const c = cv.getContext('2d'); c.translate(95, 140); SCN[cv.dataset.keep](c, rnd(7), 40); });
   } else {
-    let h = `<p>${found()} of ${LOOKS.length} found. Babies mix their parents’ looks, and a few come up with something new.</p>`, last = '';
-    LOOKS.forEach(l => { if (l.group !== last) { h += (last ? '</div>' : '') + `<h3>${l.group}</h3><div class="looks">`; last = l.group; } const who = J.looks[l.id]; h += `<figure class="${who ? '' : 'miss'}"><canvas data-look="${l.id}" width="168" height="168"></canvas><figcaption>${who ? l.name : 'Not found yet'}${who ? `<small>first on ${who}</small>` : ''}</figcaption></figure>`; });
+    let h = `<p>${found()} of ${LOOKS.length} found. Babies mix their parents’ looks. Some parents carry a look they don’t show, so pair them up and see.</p>`, last = '';
+    LOOKS.forEach(l => { if (l.group !== last) { h += (last ? '</div>' : '') + `<h3>${l.group}</h3><div class="looks">`; last = l.group; } const who = J.looks[l.id]; h += `<figure class="${who ? '' : 'miss'}"><canvas data-look="${l.id}" width="168" height="168"></canvas><figcaption>${who ? l.name : 'Not found yet'}${who ? `<small>first on ${esc(who)}</small>` : carriers(l).length ? `<small>hidden in ${carriers(l).slice(0, 2).map(m => esc(m.name)).join(' and ')}</small>` : ''}</figcaption></figure>`; });
     el.innerHTML = h + '</div>'; el.querySelectorAll('[data-look]').forEach(cv => paintLook(cv, LOOKS.find(l => l.id === cv.dataset.look)));
   }
 }
-function paintLook(cv, l) {
+function paintLook(cv, l, show) {
   const c = cv.getContext('2d'), col = { hue: 196, fin: 330, sat: 1.1, lit: 1, girth: 1, size: 1, pattern: 0, rare: 0, ear: [0], ant: [0], tail: [0], eye: [0] };
   if (l.k === 'hue') { col.hue = HUES[l.i][1]; col.fin = col.hue + 150; } else if (l.k === 'pattern' || l.k === 'rare') col[l.k] = l.i; else col[l.k] = [l.i];
-  const face = l.k === 'eye' ? [1.85, 124] : l.k === 'tail' ? [1.08, 76] : [1.14, 88]; c.setTransform(face[0], 0, 0, face[0], 84, face[1]);
+  const face = show && l.k !== 'hue' && l.k !== 'rare' ? { ear: [1.75, 122], ant: [1.6, 126], tail: [1.75, 34], eye: [2.2, 134], pattern: [1.3, 92] }[l.k] : l.k === 'eye' ? [1.85, 124] : l.k === 'tail' ? [1.08, 76] : [1.14, 88]; c.setTransform(face[0], 0, 0, face[0], 84, face[1]);
   crDraw(c, { age: 80, color: col }, { stage: 'adult', t: 1.3, swim: 2, speed: 0.4, lean: 0, blink: 1, lookX: 0.6, lookY: 0, mouth: 'smile', lag: 0 });
-  c.setTransform(1, 0, 0, 1, 0, 0); if (!J.looks[l.id]) { c.globalCompositeOperation = 'source-in'; c.fillStyle = '#a9cbdc'; c.fillRect(0, 0, 168, 168); }
+  c.setTransform(1, 0, 0, 1, 0, 0); if (!show && !J.looks[l.id]) { c.globalCompositeOperation = 'source-in'; c.fillStyle = '#a9cbdc'; c.fillRect(0, 0, 168, 168); }
 }
 document.getElementById('journal').addEventListener('click', e => {
   const q = s => e.target.closest(s); let b;
@@ -8000,8 +8009,8 @@ function welcomeBack(at) {
   const h = Math.min(72, Math.max(0, (Date.now() - at) / 3.6e6)); if (h < 1) return false;
   const news = [], live = monkeys.filter(m => m.alive), grown = live.filter(m => m.age >= 70), room = POP_MAX - live.length;
   const n = Math.max(0, Math.min(room, h < 8 ? 1 : h < 24 ? 2 : 3)); let laid = 0;
-  if (grown.length > 1) for (let i = 0; i < n; i++) { const a = grown[Math.random() * grown.length | 0], b = a.mate && a.mate.alive ? a.mate : grown.find(o => o !== a), c = inheritColor(a.color, b.color, 0.2);
-    const e = spawnMonkey(0, a.x + 40, a.y + 30, c); e.gen = Math.max(a.gen || 1, b.gen || 1) + 1; e.family = familyLine(a.name, b.name, c); delete e.color.from; delete c.from; laid++; if (i === 0) news.push(['egg', `${a.name} and ${b.name} laid an egg${n > 1 ? ', and there are more nearby' : ''}.`]); }
+  if (grown.length > 1) for (let i = 0; i < n; i++) { const a = grown[Math.random() * grown.length | 0], b = a.mate && a.mate.alive ? a.mate : grown.find(o => o !== a);
+    makeBaby(a, b, 0.2, a.x + 40, a.y + 30); laid++; if (i === 0) news.push(['egg', `${esc(a.name)} and ${esc(b.name)} laid an egg${n > 1 ? ', and there are more nearby' : ''}.`]); }
   if (castle && castle.progress < 2.5) { castle.progress = Math.min(2.5, castle.progress + Math.min(0.3, 0.04 + h * 0.01)); news.push(['crownI', 'The builders added to the castle.']); }
   const small = plants.filter(p => !p.grown); if (small.length) { small.forEach(p => growPlantTo(p, 1)); news.push(['seed', small.length === 1 ? 'Your plant grew tall.' : `${small.length} plants grew tall.`]); }
   live.forEach(m => { m.hunger = Math.max(m.hunger, 70); m.mood = Math.max(m.mood, 70); }); food = Math.max(food, 60); news.push(['food', 'Everyone found plenty to eat.']);
@@ -8072,6 +8081,222 @@ function drawTurtle(c, t, dt, W, H) {
   c.beginPath(); c.ellipse(2, 7, 46, 12, 0, 0, Math.PI); jFill(c, '#e8dba6'); c.beginPath(); c.moveTo(-48, 8); c.bezierCurveTo(-42, -40, 34, -44, 50, 8); c.quadraticCurveTo(0, 18, -48, 8); c.closePath(); jFill(c, jGrad(c, 0, -34, 0, 12, '#d9a45c', '#9a6a3a', '#5a4038')); c.strokeStyle = 'rgba(60,34,34,.55)'; c.lineWidth = 1.8; [[-22, -21, -30, 9], [-2, -29, -6, 11], [18, -26, 20, 11], [-37, -8, 42, -8]].forEach(q => { c.beginPath(); c.moveTo(q[0], q[1]); c.quadraticCurveTo((q[0] + q[2]) / 2 + 3, (q[1] + q[3]) / 2 + (q[1] === q[3] ? 5 : 0), q[2], q[3]); c.stroke(); });
   flip(28, 9, 0.35 - f * 0.75, 52, 10); c.restore();
 }
+
+// ═══════════════════════════════════════════
+//  FAMILIES — pairing by hand, the baby preview, family trees and names
+// ═══════════════════════════════════════════
+J.fam = {}; J.paired = 0;
+const esc = s => String(s).replace(/[&<>"']/g, q => '&#' + q.charCodeAt(0) + ';');
+const liveById = id => monkeys.find(m => m.id === id && m.alive);
+const PARTS = [['ear', 'Ears'], ['ant', 'Antennae'], ['tail', 'Tail'], ['eye', 'Eyes'], ['pattern', 'Markings'], ['hue', 'Color']];
+const PLAIN = ['Plain', 'Freckles', 'Stripes', 'Patches'];
+const PART_ROOM = 6; // babies made by hand still get a little room when the reef is full
+
+// ── Who is related to whom. Kept for the living and three generations behind them. ──
+function noteFamily(m) {
+  const f = J.fam[m.id];
+  if (f) { f.n = m.name; f.g = m.gen || 1; if (!f.c) f.c = m.color; return f; }
+  return (J.fam[m.id] = { n: m.name, c: m.color, p: m.par || null, f: m.from || null, g: m.gen || 1, t: Date.now() });
+}
+function makeBaby(a, b, fresh, x, y) {
+  const c = inheritColor(a.color, b.color, fresh), from = c.from; delete c.from;
+  const e = spawnMonkey(0, x, y, c);
+  e.gen = Math.max(a.gen || 1, b.gen || 1) + 1; c.from = from; e.family = familyLine(a.name, b.name, c, a === b); delete e.color.from;
+  e.par = [a.id, b.id]; e.from = from; e.trait = Math.random() > 0.5 ? a.trait : b.trait;
+  noteFamily(a); noteFamily(b); noteFamily(e);
+  if (e.color.rare) setTimeout(() => toast(`A rare ${RARE_COATS[e.color.rare]} egg! Watch for ${e.name}.`), 300);
+  return e;
+}
+function pruneFamily() {
+  const keep = new Set(), up = (id, n) => { if (!id || !J.fam[id]) return; keep.add(id); if (n) (J.fam[id].p || []).forEach(q => up(q, n - 1)); };
+  monkeys.forEach(m => { if (m.alive) up(m.id, 3); });
+  for (const id in J.fam) if (!keep.has(id)) delete J.fam[id];
+}
+// Worlds saved before family trees only remember parents by name, so look those names up.
+function adoptOldFamilies() {
+  monkeys.forEach(noteFamily);
+  monkeys.forEach(m => {
+    const f = J.fam[m.id], q = !f.p && /^Child of (.+?) and (.+?)(?::|$)/.exec(m.family || ''); if (!q) return;
+    f.p = [q[1], q[2]].map(n => {
+      const live = monkeys.find(o => o !== m && o.name === n && (o.gen || 1) < (m.gen || 1)); if (live) return live.id;
+      const id = 'old:' + n; J.fam[id] = J.fam[id] || { n, c: null, p: null, f: null, g: Math.max(1, (m.gen || 2) - 1), t: 0 }; return id;
+    });
+    m.par = f.p;
+  });
+}
+const parentsOf = id => (J.fam[id] && J.fam[id].p) || [];
+const isKin = (a, b) => parentsOf(a.id).includes(b.id) || parentsOf(b.id).includes(a.id) || parentsOf(a.id).some(p => parentsOf(b.id).includes(p));
+const tooClose = (a, b) => isKin(a, b) && monkeys.filter(m => m.alive).length >= 8; // a tiny colony can't be choosy
+
+function unbond(m) {
+  const o = m.mate; m.mate = null; if (o) o.mate = null;
+  [m, o].forEach(q => { if (q && q.el) q.el.querySelectorAll('.bond-heart').forEach(h => h.remove()); });
+  bondPairs = bondPairs.filter(p => p.a !== m && p.b !== m);
+}
+
+// ── Dragging one onto another ──
+const pairHint = document.getElementById('pair-hint');
+let pairTarget = null, dragSeed = null, holdAt = null, dragX = 0, dragY = 0, dragEnd = 0;
+function pairBlock(a, b) {
+  for (const m of [a, b]) if (m.age < 70) return `${m.name} is still ${m.age < 10 ? 'an egg' : 'too young'}`;
+  return tooClose(a, b) ? 'They are close family' : '';
+}
+function beginDrag(x, y) { const hit = currentTool === 'select' && findNearestMonkeyAt(x, y, 46); dragSeed = hit ? hit.m : null; dragX = x; dragY = y; }
+function moveDrag(x, y) {
+  if (dragSeed && !isDraggingMonkey) {
+    if (!dragSeed.alive) dragSeed = null;
+    else if (Math.hypot(x - dragX, y - dragY) > 7) { selectMonkey(dragSeed); isDraggingMonkey = true; document.body.classList.add('dragging'); infoCard.classList.remove('visible'); requestAnimationFrame(watchPair); }
+  }
+  if (isDraggingMonkey && selectedMonkey && selectedMonkey.alive) { selectedMonkey.x = x; selectedMonkey.y = y; selectedMonkey.vx = selectedMonkey.vy = 0; }
+}
+function watchPair() {
+  const a = selectedMonkey, was = pairTarget; pairTarget = null;
+  if (isDraggingMonkey && a && a.alive) {
+    let d = 74;
+    monkeys.forEach(o => { if (o === a || !o.alive || !o.el) return; const q = Math.hypot(o.x - a.x, o.y - a.y) - (o === was ? 14 : 0); if (q < d) { d = q; pairTarget = o; } });
+  }
+  const o = pairTarget; pairHint.hidden = !o;
+  if (o) {
+    if (o !== was) holdAt = [o.x, o.y]; // it waits while you decide
+    [o.x, o.y] = holdAt; o.vx = o.vy = 0;
+    const why = pairBlock(a, o), text = why || `Let go to pair with ${o.name}`; pairHint.classList.toggle('no', !!why);
+    if (pairHint.lastChild.textContent !== text) pairHint.lastChild.textContent = text;
+    const half = Math.min(playW() / 2, 130); pairHint.style.left = o.x + 'px'; pairHint.style.top = o.y + 'px';
+    pairHint.lastChild.style.marginLeft = Math.max(half, Math.min(playW() - half, o.x)) - o.x + 'px'; pairHint.classList.toggle('low', o.y < 150);
+  }
+  if (isDraggingMonkey) requestAnimationFrame(watchPair);
+}
+function endDrag() {
+  dragSeed = null; if (!isDraggingMonkey) return;
+  const a = selectedMonkey, o = pairTarget; isDraggingMonkey = false; pairTarget = null; pairHint.hidden = true; dragEnd = Date.now(); document.body.classList.remove('dragging');
+  if (!a || !a.alive) return;
+  a.vx = (Math.random() - 0.5) * 1.5; a.vy = (Math.random() - 0.5) * 1.5;
+  if (o && o.alive) { const why = pairBlock(a, o); if (!why) return openPair(a, o); toast(why === 'They are close family' ? `${a.name} and ${o.name} are close family. Try someone from another branch.` : why + '.'); }
+  showInfo(a);
+}
+document.addEventListener('click', e => { if (Date.now() - dragEnd < 120) { e.stopPropagation(); e.preventDefault(); } }, true); // letting go is not a tap
+
+// ── What could their baby look like? Exact odds from the four copies the parents carry. ──
+function babyOdds(a, b) {
+  const A = withGenes(a.color), B = withGenes(b.color), rows = [];
+  for (const [k, title] of PARTS) {
+    const p = {}, add = (v, n, seen) => { (p[v] = p[v] || { n: 0, seen: false }).n += n; if (seen) p[v].seen = true; };
+    if (GENES[k]) [A, B].forEach(c => c[k].forEach((v, i) => add(v, 0.25, i === 0)));
+    else [A, B].forEach(c => add(k === 'hue' ? hueBand(c.hue) : c.pattern | 0, 0.5, true));
+    rows.push({ title, list: Object.keys(p).map(v => ({ look: LOOKS.find(l => l.id === (k === 'pattern' ? 'pat' : k) + v), odds: p[v].n, hidden: !p[v].seen })).sort((x, y) => y.odds - x.odds) });
+  }
+  if (A.rare || B.rare) {
+    const p = {}; if (A.rare) p[A.rare] = 0.3; if (B.rare) p[B.rare] = (p[B.rare] || 0) + (A.rare ? 0.21 : 0.3);
+    rows.push({ title: 'Rare coat', list: Object.keys(p).map(v => ({ look: LOOKS.find(l => l.id === 'rare' + v), odds: p[v] })) });
+  }
+  return rows;
+}
+const oddsWord = n => n > 0.95 ? 'Nearly always' : n > 0.7 ? '3 in 4' : n > 0.45 ? '1 in 2' : n > 0.28 ? '3 in 10' : n > 0.22 ? '1 in 4' : '1 in 5';
+function portrait(cv, color, age, k = 1) {
+  const c = cv.getContext('2d'), W = cv.width; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, W);
+  const stage = getStageInfo(age).key, small = stage === 'egg' || stage === 'hatchling', s = W / 168 * (small ? 1.25 : 0.98) * k;
+  c.setTransform(s, 0, 0, s, W / 2, W * (small ? 0.54 : 0.5));
+  crDraw(c, { age, color: color || withGenes({ hue: 200, fin: 200, pattern: 0, rare: 0, ear: [0, 0], ant: [0, 0], tail: [0, 0], eye: [0, 0] }) }, { stage, t: 1.3, swim: 2, speed: 0.4, lean: 0, blink: 1, lookX: 0.6, lookY: 0, mouth: 'smile', lag: 0, crack: Math.min(1, age / 10) });
+  if (!color) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#a9cbdc'; c.fillRect(0, 0, W, W); c.globalCompositeOperation = 'source-over'; }
+}
+let pairing = null;
+function openPair(a, b) { pairing = { a, b }; clearMonkeySelection(); infoCard.classList.remove('visible'); paintPair(); showDlg('pair', true); document.querySelector('#pair .card').scrollTop = 0; playSound('click'); }
+function samples() { const { a, b } = pairing; return Array.from({ length: 4 }, () => { const c = inheritColor(a.color, b.color, 0); if (!a.color.rare && !b.color.rare) c.rare = 0; return c; }); }
+function paintPair() {
+  const { a, b } = pairing, el = document.getElementById('pair-body'), rest = J.paired && Math.max(a.breedCD, b.breedCD), couple = a.mate === b;
+  const full = monkeys.filter(m => m.alive).length >= POP_MAX + PART_ROOM, old = [a, b].filter(m => m.mate && m.mate !== a && m.mate !== b);
+  const notes = [];
+  if (old.length) notes.push(old.map(m => `${esc(m.name)} is with ${esc(m.mate.name)} now.`).join(' ') + ' Pairing up makes a new couple, and everyone stays friends.');
+  if (full) notes.push('The reef is full. Come back when there is a little more room.'); else if (rest) notes.push('They need a short rest first, then the egg will come.');
+  el.innerHTML = `<div class="duo"><figure><canvas width="220" height="220"></canvas><figcaption>${esc(a.name)}</figcaption></figure><span class="hrt">${ICONS.heart}</span><figure><canvas width="220" height="220"></canvas><figcaption>${esc(b.name)}</figcaption></figure></div>
+    <h3>Babies they could have</h3><div class="maybe">${'<canvas width="168" height="168"></canvas>'.repeat(4)}</div><button class="soft" data-act="again">Show four more</button>
+    ${notes.map(n => `<p class="note">${n}</p>`).join('')}
+    <div class="go"><button data-act="pair" ${full ? 'disabled' : ''}>${couple ? 'Have an egg' : 'Pair them'}</button><button class="soft" data-act="no">Not now</button></div>
+    <h3>What the baby could get</h3>` + babyOdds(a, b).map(r => `<div class="odds"><b>${r.title}</b><div>${r.list.map(o => `<figure class="${J.looks[o.look.id] ? '' : 'new'}"><canvas data-look="${o.look.id}" width="168" height="168"></canvas><figcaption>${o.look.name}<small>${oddsWord(o.odds)}</small>${J.looks[o.look.id] ? '' : '<i>New!</i>'}${o.hidden ? '<small>hidden</small>' : ''}</figcaption></figure>`).join('')}</div></div>`).join('') +
+    '<p class="gcount">Hidden looks don’t show on either parent, but they carry them. Now and then a baby gets something nobody expected.</p>';
+  const big = el.querySelectorAll('.duo canvas'); portrait(big[0], a.color, a.age); portrait(big[1], b.color, b.age); paintMaybe();
+  el.querySelectorAll('[data-look]').forEach(cv => paintLook(cv, LOOKS.find(l => l.id === cv.dataset.look), true));
+}
+function paintMaybe() { const s = samples(); document.querySelectorAll('#pair .maybe canvas').forEach((cv, i) => portrait(cv, s[i], 80)); }
+function confirmPair() {
+  const { a, b } = pairing; pairing = null; showDlg('pair', false);
+  if (!a.alive || !b.alive) { toast('One of them is no longer in the reef.'); return; }
+  if (a.mate !== b) { unbond(a); unbond(b); tryBond(a, b); }
+  if (!J.paired) a.breedCD = b.breedCD = 0; // the first pair a player makes never has to wait
+  J.paired++; a.due = b; b.due = null; layDue();
+  if (a.due) toast(`${a.name} and ${b.name} are resting. Their egg comes next.`);
+}
+function layDue() {
+  monkeys.forEach(a => {
+    const b = a.due; if (!b) return; if (!a.alive || !b.alive || a.mate !== b) { a.due = null; return; }
+    if (a.breedCD > 0 || b.breedCD > 0 || monkeys.filter(m => m.alive).length >= POP_MAX + PART_ROOM) return;
+    a.due = null; const x = (a.x + b.x) / 2, y = Math.min(window.innerHeight - getSandHeightAt(x) - 30, (a.y + b.y) / 2 + 34 * STAGE_K), e = makeBaby(a, b, 0.03, x, y); e.vx = e.vy = 0;
+    a.breedCD = b.breedCD = 30 + Math.floor(Math.random() * 15); setEmote(a, 'breed'); setEmote(b, 'breed'); spawnBurst(x, y); spawnPop(x, y - 24, '💕'); playSound('breed');
+    toast(`${a.name} and ${b.name} laid an egg. Say hello to ${e.name}!`);
+  });
+}
+document.getElementById('pair').addEventListener('click', e => {
+  const act = e.target.closest('[data-act]');
+  if (e.target.id === 'pair' || e.target.closest('.close') || (act && act.dataset.act === 'no')) { pairing = null; showDlg('pair', false); }
+  else if (act && pairing) act.dataset.act === 'pair' ? confirmPair() : paintMaybe();
+});
+
+// ── The family page ──
+let famId = null, renaming = false;
+function openFamily(id, edit) { famId = id; renaming = !!edit; paintFamily(); showDlg('family', true); document.querySelector('#family .card').scrollTop = 0; if (edit) focusName(); }
+function focusName() { const i = document.getElementById('fam-name'); if (i) { i.focus(); i.select(); } }
+const lookName = (k, c) => k === 'hue' ? (c.rare ? cap(RARE_COATS[c.rare]) : HUES[hueBand(c.hue)][0]) : k === 'pattern' ? PLAIN[c.pattern | 0] : LOOKS.find(l => l.id === k + c[k][0]).name;
+function whence(id, k) { // who passed this down, and did it hide on the way?
+  const f = J.fam[id]; if (!f.p) return ''; if (f.p[0] === f.p[1]) return `from ${J.fam[f.p[0]] ? J.fam[f.p[0]].n : 'its parent'}`;
+  if (!f.f || (k === 'hue' && f.c.rare)) return ''; const s = f.f[k]; if (s === null) return 'brand new'; if (s === undefined) return '';
+  const pid = f.p[s === 'a' ? 0 : 1], p = J.fam[pid]; if (!p) return '';
+  if (GENES[k] && p.c && p.c[k][0] !== f.c[k][0]) { const g = (p.p || []).map(q => J.fam[q]).find(q => q && q.c && q.c[k][0] === f.c[k][0]); return `hidden in ${p.n}` + (g ? `, last seen on ${g.n}` : ''); }
+  return `from ${p.n}`;
+}
+function paintFamily() {
+  const f = J.fam[famId], el = document.getElementById('family-body'); if (!f) { showDlg('family', false); return; }
+  const live = liveById(famId), egg = live && live.age < 10;
+  const card = (id, cls = '') => { const q = J.fam[id]; if (!q) return `<span class="kin none ${cls}"><i>?</i><b>Unknown</b></span>`; const on = liveById(id); return `<button class="kin ${cls} ${on ? '' : 'past'}" data-kin="${esc(id)}"><canvas data-face="${esc(id)}" width="168" height="168"></canvas><b>${esc(q.n)}</b></button>`; };
+  const uniq = a => a.filter((q, i) => a.indexOf(q) === i), par = uniq(f.p || []);
+  const kids = Object.keys(J.fam).filter(id => parentsOf(id).includes(famId)).sort((a, b) => J.fam[a].t - J.fam[b].t);
+  const others = Object.keys(J.fam).filter(id => id !== famId && parentsOf(id).some(p => (f.p || []).includes(p)));
+  const mate = live && live.mate;
+  el.innerHTML = (renaming ? `<form class="namef"><input id="fam-name" maxlength="14" value="${esc(f.n)}" aria-label="Name" autocomplete="off" spellcheck="false"><button>Save</button></form>` : `<h2>${esc(f.n)}</h2>`) +
+    `<p class="who">${live ? getStageInfo(live.age).label : 'Remembered by the reef'} · generation ${f.g}${mate ? ` · paired with ${esc(mate.name)}` : ''}</p>
+    <div class="acts">${live && !renaming ? '<button class="soft" data-act="name">Rename</button>' : ''}${live ? '<button class="soft" data-act="find">Show in the reef</button>' : ''}</div>
+    <div class="tree">${par.length ? `<div class="gen grand">${par.map(id => { const gp = uniq(parentsOf(id)); return `<div class="branch"><div>${gp.length ? gp.map(g => card(g, 'sm')).join('') : '<em>One of the first</em>'}</div>${card(id)}</div>`; }).join('')}</div>` : ''}
+      <div class="gen me ${par.length ? 'child' : ''}">${card(famId, 'big')}</div></div>
+    ${par.length ? '' : `<p class="mid">${/gift/.test((live && live.family) || '') ? 'A gift from the reef, with no parents to show.' : 'One of the first. This family starts here.'}</p>`}
+    ${egg ? '<p class="mid">Still in the egg. Wait and see who it takes after.</p>' : f.c ? `<h3>Looks</h3><ul class="got">${PARTS.map(([k, t]) => { const w = whence(famId, k); return `<li>${GENES[k] ? '' : `<span>${t}</span>`}<b>${lookName(k, f.c)}</b><small>${esc(w)}</small></li>`; }).join('')}</ul>` : ''}
+    ${kids.length ? `<h3>Children</h3><div class="kids">${kids.map(id => card(id, 'sm')).join('')}</div>` : ''}
+    ${others.length ? `<h3>Brothers and sisters</h3><div class="kids">${others.map(id => card(id, 'sm')).join('')}</div>` : ''}`;
+  el.querySelectorAll('[data-face]').forEach(cv => { const id = cv.dataset.face, m = liveById(id); portrait(cv, J.fam[id].c, m ? m.age : 80); });
+}
+function rename(id, raw) {
+  const f = J.fam[id], m = liveById(id), was = f && f.n, now = raw.replace(/[<>&"`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14); if (!m || !now || now === was) return;
+  m.name = f.n = now;
+  const word = new RegExp('(^|[^\\p{L}\\p{N}])' + was.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}])', 'gu');
+  monkeys.forEach(o => { if (o.family && parentsOf(o.id).includes(id)) o.family = o.family.replace(word, (_, q) => q + now); });
+  looksOf(m.color).forEach(l => { if (J.looks[l] === was) J.looks[l] = now; });
+  toast(`${was} is now called ${now}.`); saveWorld();
+}
+document.getElementById('family').addEventListener('submit', e => { e.preventDefault(); rename(famId, document.getElementById('fam-name').value); renaming = false; paintFamily(); });
+document.getElementById('family').addEventListener('click', e => {
+  const q = s => e.target.closest(s); let b;
+  if (e.target.id === 'family' || q('.close')) { showDlg('family', false); const m = selectedMonkey; if (m && m.alive) showInfo(m); }
+  else if ((b = q('[data-kin]'))) { if (b.dataset.kin !== famId) openFamily(b.dataset.kin); }
+  else if ((b = q('[data-act]'))) {
+    if (b.dataset.act === 'name') { renaming = true; paintFamily(); focusName(); }
+    else { const m = liveById(famId); showDlg('family', false); if (m) { selectMonkey(m); setEmote(m, 'boop'); spawnBurst(m.x, m.y); } }
+  }
+});
+document.getElementById('ic-acts').addEventListener('click', e => { const b = e.target.closest('button'), m = selectedMonkey; if (b && m && m.alive) { noteFamily(m); openFamily(m.id, b.dataset.act === 'name'); } });
+
+const _bShow = showInfo; showInfo = function (m) { _bShow(m); infoCard.classList.toggle('mine', !!m && m === selectedMonkey); };
+const _bScan = journalScan; journalScan = function (silent) { layDue(); monkeys.forEach(m => { if (!m.alive) return; noteFamily(m); if (!m.mate && m.el) m.el.querySelectorAll('.bond-heart').forEach(h => h.remove()); }); _bScan(silent); };
+const _bSnap = snapshot; snapshot = function () { pruneFamily(); return _bSnap(); };
+// Which living sea monkeys carry a look without showing it?
+const carriers = l => GENES[l.k] ? monkeys.filter(m => m.alive && m.color[l.k] && m.color[l.k][1] === l.i && m.color[l.k][0] !== l.i) : [];
 
 // ═══ Everything that grows: eight reef plants and the little flowers the sea monkeys leave ═══
 // Each plant is painted once to its own picture as it grows, then bent like something soft in moving water.
@@ -8379,7 +8604,7 @@ nw.onclick = () => { if (nw.dataset.sure) newWorld(); else { nw.dataset.sure = 1
 document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && e.detail) b.blur(); }, true); // so Space stays fast-forward after a mouse click
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
-  if (e.key === 'Escape') { showHelp(false); showDlg('journal', false); showDlg('away', false); toggleMobileToolsSheet(false); closeWheel(); return; }
+  if (e.key === 'Escape') { showHelp(false); showDlg('journal', false); showDlg('away', false); showDlg('pair', false); showDlg('family', false); toggleMobileToolsSheet(false); closeWheel(); return; }
   if (document.querySelector('.dlg.open')) return;
   const k = e.key.toLowerCase();
   if (k === 'f') toggleFullscreen();
