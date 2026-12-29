@@ -8264,9 +8264,9 @@ function paintFamily() {
   el.innerHTML = (renaming ? `<form class="namef"><input id="fam-name" maxlength="14" value="${esc(f.n)}" aria-label="Name" autocomplete="off" spellcheck="false"><button>Save</button></form>` : `<h2>${esc(f.n)}</h2>`) +
     `<p class="who">${live ? getStageInfo(live.age).label : 'Remembered by the reef'} · generation ${f.g}${mate ? ` · paired with ${esc(mate.name)}` : ''}</p>
     <div class="acts">${live && !renaming ? '<button class="soft" data-act="name">Rename</button>' : ''}${live ? '<button class="soft" data-act="find">Show in the reef</button>' : ''}</div>
-    <div class="tree">${par.length ? `<div class="gen grand">${par.map(id => { const gp = uniq(parentsOf(id)); return `<div class="branch"><div>${gp.length ? gp.map(g => card(g, 'sm')).join('') : '<em>One of the first</em>'}</div>${card(id)}</div>`; }).join('')}</div>` : ''}
+    <div class="tree">${par.length ? `<div class="gen grand">${par.map(id => { const gp = uniq(parentsOf(id)); return `<div class="branch"><div>${gp.length ? gp.map(g => card(g, 'sm')).join('') : `<em>${J.fam[id] && J.fam[id].g > 1 ? 'From before the family records' : 'One of the first'}</em>`}</div>${card(id)}</div>`; }).join('')}</div>` : ''}
       <div class="gen me ${par.length ? 'child' : ''}">${card(famId, 'big')}</div></div>
-    ${par.length ? '' : `<p class="mid">${/gift/.test((live && live.family) || '') ? 'A gift from the reef, with no parents to show.' : 'One of the first. This family starts here.'}</p>`}
+    ${par.length ? '' : `<p class="mid">${/gift/.test((live && live.family) || '') ? 'A gift from the reef, with no parents to show.' : f.g > 1 ? 'From before the family records began.' : 'One of the first. This family starts here.'}</p>`}
     ${egg ? '<p class="mid">Still in the egg. Wait and see who it takes after.</p>' : f.c ? `<h3>Looks</h3><ul class="got">${PARTS.map(([k, t]) => { const w = whence(famId, k); return `<li>${GENES[k] ? '' : `<span>${t}</span>`}<b>${lookName(k, f.c)}</b><small>${esc(w)}</small></li>`; }).join('')}</ul>` : ''}
     ${kids.length ? `<h3>Children</h3><div class="kids">${kids.map(id => card(id, 'sm')).join('')}</div>` : ''}
     ${others.length ? `<h3>Brothers and sisters</h3><div class="kids">${others.map(id => card(id, 'sm')).join('')}</div>` : ''}`;
